@@ -1,0 +1,215 @@
+/* Login theme: colors come from this system, layout from the shared Issirmax design */
+.login-body {
+    --login-bg: #f5f5f5;
+    --login-card-bg: #ffffff;
+    --login-card-text: #212529;
+    --login-input-bg: #ffffff;
+    --login-input-border: #ced4da;
+    --login-input-text: #212529;
+    --login-placeholder: rgba(33, 37, 41, 0.75);
+    --login-input-focus-bg: #ffffff;
+    --login-input-focus-text: #212529;
+    --login-input-focus-placeholder: rgba(33, 37, 41, 0.75);
+    --login-primary: #17541f;
+    --login-primary-text: #ffffff;
+
+    --login-logo-max-width: 300px;
+    --login-logo-max-height: 95px;
+    --login-logo-area-height: 120px;
+
+    /* Centered card; the page scrolls when the screen is shorter than the card */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-right: 0 !important; /* modals add scrollbar padding */
+    background-color: var(--login-bg) !important;
+    font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Paperless follows the OS theme on the login (base.css / theme.scss dark values) */
+@media (prefers-color-scheme: dark) {
+    .login-body {
+        --login-bg: #161618;
+        --login-card-bg: #242529;
+        --login-card-text: #abb2bf;
+        --login-input-bg: #1c1c1f;
+        --login-input-border: #47494f;
+        --login-input-text: #abb2bf;
+        --login-placeholder: rgba(171, 178, 191, 0.75);
+        --login-input-focus-bg: #1c1c1f;
+        --login-input-focus-text: #abb2bf;
+        --login-input-focus-placeholder: rgba(171, 178, 191, 0.75);
+        --login-primary: hsl(128, 57%, 31%);
+        --login-primary-text: #ffffff;
+    }
+}
+
+.login-card {
+    overflow: hidden;
+    background-color: var(--login-card-bg);
+    color: var(--login-card-text);
+}
+
+.login-card h4 {
+    color: var(--login-card-text);
+}
+
+.login-card a.small {
+    color: var(--login-primary);
+}
+
+/* Default logo: leaf + app title + byline (same markup as paperless-ngx/base.html) */
+.login-card .text-primary {
+    color: var(--login-primary) !important;
+}
+
+.login-card .byline {
+    font-size: 0.6rem;
+    letter-spacing: 0.1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .login-card .byline {
+        color: var(--login-card-text);
+    }
+}
+
+.login-logo-wrapper {
+    width: 100%;
+    min-height: var(--login-logo-area-height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-logo-image {
+    display: block;
+    width: auto;
+    max-width: min(100%, var(--login-logo-max-width));
+    max-height: var(--login-logo-max-height);
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+@media (max-width: 576px) {
+    .login-logo-image {
+        max-width: 92%;
+    }
+}
+
+.login-divider {
+    width: 75%;
+    border: 2px solid var(--login-input-border);
+    border-radius: 20px;
+    opacity: 1;
+}
+
+/* Inputs share the buttons' corner radius */
+form.user .form-control.form-control-user.input-login {
+    font-size: 0.8rem;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background-color: var(--login-input-bg);
+    border-color: var(--login-input-border);
+    color: var(--login-input-text);
+}
+
+form.user .form-control.form-control-user.input-login:focus {
+    background-color: var(--login-input-focus-bg);
+    color: var(--login-input-focus-text);
+    border-color: var(--login-primary);
+    box-shadow: none;
+}
+
+form.user .form-control.form-control-user.input-login::placeholder {
+    color: var(--login-placeholder);
+}
+
+form.user .form-control.form-control-user.input-login:focus::placeholder {
+    color: var(--login-input-focus-placeholder);
+}
+
+/* Browser autofill paints its own background; keep the input colors */
+form.user .form-control.form-control-user.input-login:-webkit-autofill {
+    -webkit-text-fill-color: var(--login-input-text);
+    box-shadow: 0 0 0 1000px var(--login-input-bg) inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+form.user .login-submit-btn.btn-user {
+    padding: 0.75rem 1rem;
+    font-size: 16px;
+    border-radius: 0.75rem;
+    background-color: var(--login-primary);
+    border-color: var(--login-primary);
+    color: var(--login-primary-text);
+}
+
+form.user .login-submit-btn.btn-user:hover {
+    filter: brightness(0.9);
+}
+
+.login-social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 0.5rem;
+    border-radius: 0.75rem;
+    white-space: nowrap;
+}
+
+/* Horizontal rule with centered content: "o continúa con", forgot password link */
+.login-separator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+.login-separator::before,
+.login-separator::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--login-input-border);
+}
+
+/* Provider brand colors, the same in every system.
+   Bootstrap 5.3's .btn:hover reads these variables; plain background-color turns transparent on hover */
+.login-microsoft-btn {
+    --bs-btn-color: white;
+    --bs-btn-bg: #2f2f2f;
+    --bs-btn-border-color: #8c8c8c;
+    --bs-btn-hover-color: white;
+    --bs-btn-hover-bg: #444444;
+    --bs-btn-hover-border-color: #8c8c8c;
+    --bs-btn-active-color: white;
+    --bs-btn-active-bg: #1f1f1f;
+    --bs-btn-active-border-color: #8c8c8c;
+}
+
+.login-google-btn {
+    --bs-btn-color: #e3e3e3;
+    --bs-btn-bg: #131314;
+    --bs-btn-border-color: #8e918f;
+    --bs-btn-hover-color: #e3e3e3;
+    --bs-btn-hover-bg: #2a2a2c;
+    --bs-btn-hover-border-color: #8e918f;
+    --bs-btn-active-color: #e3e3e3;
+    --bs-btn-active-bg: #0b0b0c;
+    --bs-btn-active-border-color: #8e918f;
+}
+
+.login-discord-btn {
+    --bs-btn-color: white;
+    --bs-btn-bg: #5865f2;
+    --bs-btn-border-color: #5865f2;
+    --bs-btn-hover-color: white;
+    --bs-btn-hover-bg: #4752c4;
+    --bs-btn-hover-border-color: #4752c4;
+    --bs-btn-active-color: white;
+    --bs-btn-active-bg: #3c45a5;
+    --bs-btn-active-border-color: #3c45a5;
+}

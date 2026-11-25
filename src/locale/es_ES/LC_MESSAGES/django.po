@@ -1271,6 +1271,14 @@ msgstr "Gracias por utilizar %(site_name)s!\n"
 msgid "Paperless-ngx sign in"
 msgstr "Paperless-ngx inicio de sesión"
 
+#: documents/templates/account/login.html:47
+msgid "Welcome back!"
+msgstr "¡Bienvenido de vuelta!"
+
+#: documents/templates/account/login.html:90
+msgid "Don't have an account yet?"
+msgstr "¿Aún no tienes una cuenta?"
+
 #: documents/templates/account/login.html:10
 msgid "Please sign in."
 msgstr "Por favor, inicie sesión"

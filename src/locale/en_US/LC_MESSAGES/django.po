@@ -1386,6 +1386,10 @@ msgstr ""
 msgid "Paperless-ngx sign in"
 msgstr ""
 
+#: documents/templates/account/login.html:47
+msgid "Welcome back!"
+msgstr ""
+
 #: documents/templates/account/login.html:10
 msgid "Please sign in."
 msgstr ""
