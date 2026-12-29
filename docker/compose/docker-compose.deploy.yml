@@ -12,9 +12,12 @@
 services:
   broker:
     image: docker.io/library/redis:8
+    command: ["redis-server", "--requirepass", "${PAPERLESS_REDIS_PASSWORD:?Define PAPERLESS_REDIS_PASSWORD en docker-compose.env}"]
+    environment:
+      REDISCLI_AUTH: ${PAPERLESS_REDIS_PASSWORD:?Define PAPERLESS_REDIS_PASSWORD en docker-compose.env}
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -73,7 +76,7 @@ services:
     env_file:
       - docker-compose.env
     environment:
-      PAPERLESS_REDIS: redis://broker:6379
+      PAPERLESS_REDIS: redis://:${PAPERLESS_REDIS_PASSWORD:?Define PAPERLESS_REDIS_PASSWORD en docker-compose.env}@broker:6379
       PAPERLESS_DBENGINE: postgresql
       PAPERLESS_DBHOST: db
       PAPERLESS_DBPORT: ${PAPERLESS_POSTGRES_PORT}
